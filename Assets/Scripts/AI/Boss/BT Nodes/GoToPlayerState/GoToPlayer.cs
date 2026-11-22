@@ -8,15 +8,15 @@ public class GoToPlayer : BossBTNode
     public override NodeState Evaluate(BossManager agent)
     {
 
+        agent.currentBehavior = BossManager.CurrentBehaviour.GoToPlayer;
+
         agent.Functions.SetPlayerDestination();
         ChooseAnimation(agent);
         distanceToTarget = Vector3.Distance(agent.transform.position, agent.player.position);
 
         if (distanceToTarget < 1.5f)
         {
-            string chosenText = BossDialogueData.Instance.GetComplainDialogue(agent.BB.Complain.complainTypeChosen);
-            //string chosenText = "Hejhej mitt namn är sam och jag är en riktig alfahane";
-            agent.Speech.Speak(chosenText, 10f);
+
             agent.navigation.isStopped = true;
             agent.BB.StoreNav.reachedPlayerDestination = true;
             return NodeState.SUCCESS;

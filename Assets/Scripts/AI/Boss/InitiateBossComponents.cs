@@ -49,7 +49,7 @@ public class InitiateBossComponents
     private void GetPlayerObject()
     {
         agent.player = GameObject.FindWithTag("Player").transform;
-        //agent.playerMovement = agent.player.GetComponent<PlayerMovement>();
+        agent.playerMovement = agent.player.GetComponent<PlayerMovement>();
     }
 
     private void GetTrashParentObject()

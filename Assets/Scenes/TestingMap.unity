@@ -213255,6 +213255,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7400002815125191755, guid: 1c6044af4410afd4aa3fb456de65a349, type: 3}
+      propertyPath: dialogueTimeFrame
+      value: 4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

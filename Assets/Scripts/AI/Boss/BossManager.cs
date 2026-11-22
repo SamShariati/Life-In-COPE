@@ -6,7 +6,7 @@ public class BossManager : MonoBehaviour
 
     public enum CurrentBehaviour
     {
-        Nothing, InspectShelf, InspectTrash 
+        Nothing, InspectShelf, InspectTrash, InspectRegister, GoToPlayer, AnnoyPlayer 
     }
 
     public CurrentBehaviour currentBehavior = CurrentBehaviour.Nothing;
@@ -19,7 +19,7 @@ public class BossManager : MonoBehaviour
     [HideInInspector] public BossAnimator animator;
     [HideInInspector] public Transform player;
     [HideInInspector] public BossSpeechBubble Speech;
- 
+    [HideInInspector] public PlayerMovement playerMovement;
 
     [Header("Boss Stats")]
     public float walkSpeed = 2f;
@@ -36,6 +36,8 @@ public class BossManager : MonoBehaviour
     public int hitBossComplainLimit = 1;
     public int hitBossWarnLimit = 2;
     public int hitBossRageLimit = 3;
+    public float dialogueTimeFrame = 8;
+    public float complainStateCD = 20;
 
 
 

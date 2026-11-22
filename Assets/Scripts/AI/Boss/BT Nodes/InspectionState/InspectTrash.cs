@@ -38,7 +38,7 @@ public class InspectTrash : BossBTNode
                 agent.navigation.SetDestination(destination);
                 agent.animator.SetState(AnimState.Walk);
                 distanceToTarget = Vector3.Distance(agent.transform.position, destination);
-                
+
                 if (distanceToTarget < 1.5f)
                 {
                     phase = Phase.Inspect;
@@ -98,6 +98,7 @@ public class InspectTrash : BossBTNode
                 agent.BB.Inspection.isCurrInspectingTrash = false;
                 agent.BB.Inspection.trashToInspectChosen = false;
                 agent.BB.Inspection.stateActivated = false;
+                agent.BB.Complain.stateAllowed = true;
                 phase = Phase.Instantiate;
 
                 return NodeState.SUCCESS;

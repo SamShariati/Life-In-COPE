@@ -22,7 +22,7 @@ public class BossBehaviourTree
 {
     public BossBTNode rootNode;
 
-    //----INSPECTION SCRIPTS------
+    //----GOTOPLAYER SCRIPTS------
 
     GoToPlayerConditions goToPlayerConditions = new GoToPlayerConditions();
     GoToPlayer goToPlayer = new GoToPlayer();
@@ -37,9 +37,11 @@ public class BossBehaviourTree
     InspectRegisterConditions inspectRegisterConditions = new InspectRegisterConditions();
     public InspectRegister inspectRegister = new InspectRegister();
 
-    //----INSPECTION SCRIPTS------
+    //----COMPLAIN SCRIPTS------
 
     ComplainConditions complainConditions = new ComplainConditions();
+    AnnoyPlayerConditions annoyPlayerConditions = new AnnoyPlayerConditions();
+    AnnoyPlayer annoyPlayer = new AnnoyPlayer();
 
 
 
@@ -50,8 +52,8 @@ public class BossBehaviourTree
         BossSequence goToPlayerState = new BossSequence(new List<BossBTNode>() { goToPlayerConditions, goToPlayer } );
 
         //---COMPLAIN BRANCH------
-
-        BossSelector complainBehaviour = new BossSelector(new List<BossBTNode>() { goToPlayerState });
+        BossSequence annoyPlayerState = new BossSequence(new List<BossBTNode>() { annoyPlayerConditions, annoyPlayer });
+        BossSelector complainBehaviour = new BossSelector(new List<BossBTNode>() { goToPlayerState, annoyPlayerState });
         BossSequence complain = new BossSequence(new List<BossBTNode>() { complainConditions, complainBehaviour });
 
         //---INSPECTION BRANCH------
@@ -62,6 +64,6 @@ public class BossBehaviourTree
         BossSelector inspectionBehaviour = new BossSelector(new List<BossBTNode>() { inspectShelfState, inspectTrashState, inspectRegisterState });
         BossSequence inspection = new BossSequence(new List<BossBTNode>() { inspectionConditions, inspectionBehaviour });
 
-        rootNode = new BossSequence(new List<BossBTNode>() { complain });
+        rootNode = new BossSelector(new List<BossBTNode>() { complain, inspection });
     }
 }

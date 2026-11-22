@@ -11,11 +11,6 @@ public class BossDialogueData : MonoBehaviour
         Instance = this;
     }
 
-    public string GetTestWord()
-    {
-        return "hejkhóaiudjfoaijdfoiajfoijaosdfjoaijfa";
-    }
-
     public string GetComplainDialogue(string type)
     {
         string message = "";

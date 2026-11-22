@@ -1,16 +1,21 @@
 using UnityEngine;
 
-public class AnnoyPlayerConditions : MonoBehaviour
+public class AnnoyPlayerConditions : BossBTNode
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
+    public override NodeState Evaluate(BossManager agent)
     {
-        
+        //NodeState can never be failure in this condition node.
+
+        if (!agent.BB.Complain.isCurrAnnoyingPlayer)
+        {
+            agent.BB.Complain.isCurrAnnoyingPlayer = true;
+            return NodeState.SUCCESS;
+        }
+        else if (agent.BB.Complain.isCurrAnnoyingPlayer)
+        {
+            return NodeState.SUCCESS;
+        }
+        return NodeState.FAILURE;
     }
 }

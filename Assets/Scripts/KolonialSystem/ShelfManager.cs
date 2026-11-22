@@ -14,7 +14,7 @@ public class ShelfManager : MonoBehaviour
     private void Awake()
     {
 
-
+        shelfList = new List<Shelf>(FindObjectsByType<Shelf>());
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -34,7 +34,7 @@ public class ShelfManager : MonoBehaviour
     void Start()
     {
         pallet = FindAnyObjectByType<KolonialPallet>();
-        shelfList = new List<Shelf>(FindObjectsByType<Shelf>());
+        //shelfList = new List<Shelf>(FindObjectsByType<Shelf>());
         goodsDataList = pallet.allBoxTypes;
         goodsOnPallet = pallet.boxDataList;
         SetShelfStatus();

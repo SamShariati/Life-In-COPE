@@ -28,7 +28,6 @@ public class InspectShelf : BossBTNode
 
             case Phase.WalkToShelf:
 
-
                 agent.navigation.isStopped = false;
                 agent.navigation.speed = agent.walkSpeed;
                 agent.animator.SetState(AnimState.Walk);
@@ -90,6 +89,7 @@ public class InspectShelf : BossBTNode
                 agent.BB.Inspection.stateActivated = false;
                 agent.BB.Inspection.isCurrInspectingShelf = false;
                 agent.BB.Inspection.shelfToInspectChosen = false;
+                agent.BB.Complain.stateAllowed = true;
                 phase = Phase.Instantiate;
 
                 return NodeState.SUCCESS;

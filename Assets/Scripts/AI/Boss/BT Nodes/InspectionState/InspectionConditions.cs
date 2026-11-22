@@ -8,6 +8,7 @@ public class InspectionConditions : BossBTNode
         if (StateConditions(agent))
         {
             agent.BB.Inspection.stateActivated = true;
+            agent.BB.Complain.stateAllowed = false;
             RollInspectionType(agent);
 
             return NodeState.SUCCESS;

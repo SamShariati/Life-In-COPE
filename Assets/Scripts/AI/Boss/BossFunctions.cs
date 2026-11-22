@@ -12,6 +12,7 @@ public class BossFunctions
     private List<Transform > trashList = new List<Transform>();
     private const float destinationBuffer = 0.75f;
     private const float sampleSearchRadius = 3f;
+    private float lastComplainStateCD = 0f;
 
     public BossFunctions(BossManager agent)
     {
@@ -138,5 +139,25 @@ public class BossFunctions
     public void ResetTimer()
     {
         idleTimer = 0;
+    }
+
+    //-------------Complain State--------------------------
+
+    public bool CheckComplainStateCD()
+    {
+        if (Time.time > lastComplainStateCD + agent.complainStateCD)
+        {
+
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+    public void ResetComplainStateCD()
+    {
+        lastComplainStateCD = Time.time;
     }
 }

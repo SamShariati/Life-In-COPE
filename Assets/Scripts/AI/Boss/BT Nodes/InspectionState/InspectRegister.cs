@@ -11,6 +11,8 @@ public class InspectRegister : BossBTNode
 
     public override NodeState Evaluate(BossManager agent)
     {
+        agent.currentBehavior = BossManager.CurrentBehaviour.InspectRegister;
+
         switch (phase)
         {
 
@@ -25,13 +27,12 @@ public class InspectRegister : BossBTNode
 
             case Phase.GoToRegister:
 
-
                 agent.navigation.SetDestination(destination);
                 agent.navigation.speed = agent.walkSpeed;
                 agent.navigation.isStopped = false;
                 distanceToTarget = Vector3.Distance(agent.transform.position, destination);
                 agent.animator.SetState(AnimState.Walk);
-
+                
                 if (distanceToTarget < 0.2f)
                 {                    
                     phase = Phase.Inspect;
@@ -75,6 +76,7 @@ public class InspectRegister : BossBTNode
 
                 agent.BB.Inspection.stateActivated = false;
                 agent.BB.Inspection.isCurrInspectingRegister = false;
+                agent.BB.Complain.stateAllowed = true;
                 phase = Phase.Instantiate;
 
                 return NodeState.SUCCESS;
