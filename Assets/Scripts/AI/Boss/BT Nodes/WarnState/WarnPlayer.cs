@@ -106,6 +106,8 @@ public class WarnPlayer : BossBTNode
                 {
                     agent.BB.Warn.isCurrWarningPlayer = false;
                     agent.BB.Warn.stateActivated = false;
+                    agent.BB.Warn.warnDialogueChosen = false;
+
                     phase = Phase.Initiate;
 
                     return NodeState.SUCCESS;
