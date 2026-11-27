@@ -12,33 +12,40 @@ public class BossFunctions
     private List<Transform > trashList = new List<Transform>();
     private const float destinationBuffer = 0.75f;
     private const float sampleSearchRadius = 3f;
-    private float lastComplainStateCD = 0f;
+    private float lastComplainStateCD;
 
     public BossFunctions(BossManager agent)
     {
         this.agent = agent;
+        lastComplainStateCD = -agent.complainStateCD;
     }
 
 
 
 
 
-    public void WarnResetFlags()
+    public void WarnStateResetFlags()
     {
+        //INSPECTION STATE
         agent.BB.Inspection.stateActivated = false;
         agent.BB.Inspection.isCurrInspectingShelf = false;
         agent.BB.Inspection.shelfToInspectChosen = false;
-        agent.AI.BT.inspectShelf.phase = InspectShelf.Phase.Instantiate;
+        agent.AI.BT.inspectShelf.phase = InspectShelf.Phase.Initiate;
         agent.BB.Inspection.isCurrInspectingTrash = false;
         agent.BB.Inspection.trashToInspectChosen = false;
-        agent.AI.BT.inspectTrash.phase = InspectTrash.Phase.Instantiate;
+        agent.AI.BT.inspectTrash.phase = InspectTrash.Phase.Initiate;
         agent.BB.Inspection.isCurrInspectingRegister = false;
-        agent.AI.BT.inspectRegister.phase = InspectRegister.Phase.Instantiate;
+        agent.AI.BT.inspectRegister.phase = InspectRegister.Phase.Initiate;
+
+        //COMPLAIN STATE
+        agent.BB.Complain.stateActivated = false;
+        agent.BB.Complain.complainDialogueChosen = false;
+        agent.AI.BT.warnPlayer.phase = WarnPlayer.Phase.Initiate;
 
 
 
 
-    }
+}
 
     public void UpdateShelvesFullyStockedStatus()
     {

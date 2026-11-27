@@ -13,7 +13,7 @@ public class GetHitConditions : CustomerBTNode
             agent.BB.GetHit.getHitStateActivated = true;
             agent.Functions.GetHitResetFlags();
             CalculateImpactDotProduct(agent);
-            
+            BossDataTracker.Instance.nrTimesCustomersGotHit++;
 
             return NodeState.SUCCESS;
         }

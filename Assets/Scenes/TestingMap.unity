@@ -107871,7 +107871,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -870789391586482391, guid: e7cb2a6ec4a00d64a9ef95a10a8aa2ec, type: 3}
       propertyPath: sabotageStateCD
-      value: 30
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: -870789391586482391, guid: e7cb2a6ec4a00d64a9ef95a10a8aa2ec, type: 3}
       propertyPath: IKRiggingAllowed
@@ -213258,6 +213258,14 @@ PrefabInstance:
     - target: {fileID: 7400002815125191755, guid: 1c6044af4410afd4aa3fb456de65a349, type: 3}
       propertyPath: dialogueTimeFrame
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7400002815125191755, guid: 1c6044af4410afd4aa3fb456de65a349, type: 3}
+      propertyPath: hitCustomersWarnLimit
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7400002815125191755, guid: 1c6044af4410afd4aa3fb456de65a349, type: 3}
+      propertyPath: hitCustomersComplainLimit
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

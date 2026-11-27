@@ -27,6 +27,19 @@ public class BossBehaviourTree
     GoToPlayerConditions goToPlayerConditions = new GoToPlayerConditions();
     GoToPlayer goToPlayer = new GoToPlayer();
 
+    //----WARN SCRIPTS------
+
+    WarnConditions warnConditions = new WarnConditions();
+    WarnPlayerConditions warnPlayerConditions = new WarnPlayerConditions();
+    public WarnPlayer warnPlayer = new WarnPlayer();
+
+
+    //----COMPLAIN SCRIPTS------
+
+    ComplainConditions complainConditions = new ComplainConditions();
+    AnnoyPlayerConditions annoyPlayerConditions = new AnnoyPlayerConditions();
+    AnnoyPlayer annoyPlayer = new AnnoyPlayer();
+
     //----INSPECTION SCRIPTS------
 
     InspectionConditions inspectionConditions = new InspectionConditions();
@@ -37,11 +50,7 @@ public class BossBehaviourTree
     InspectRegisterConditions inspectRegisterConditions = new InspectRegisterConditions();
     public InspectRegister inspectRegister = new InspectRegister();
 
-    //----COMPLAIN SCRIPTS------
-
-    ComplainConditions complainConditions = new ComplainConditions();
-    AnnoyPlayerConditions annoyPlayerConditions = new AnnoyPlayerConditions();
-    AnnoyPlayer annoyPlayer = new AnnoyPlayer();
+    
 
 
 
@@ -50,6 +59,13 @@ public class BossBehaviourTree
         //---GOTOPLAYER BRANCH-------
 
         BossSequence goToPlayerState = new BossSequence(new List<BossBTNode>() { goToPlayerConditions, goToPlayer } );
+
+        //---WARN BRANCH------
+
+        BossSequence warnPlayerState = new BossSequence(new List<BossBTNode>() { warnPlayerConditions, warnPlayer });
+        BossSelector warnBehaviour = new BossSelector(new List<BossBTNode>() { goToPlayerState, warnPlayerState });
+        BossSequence warn = new BossSequence(new List<BossBTNode>() { warnConditions, warnBehaviour });
+
 
         //---COMPLAIN BRANCH------
         BossSequence annoyPlayerState = new BossSequence(new List<BossBTNode>() { annoyPlayerConditions, annoyPlayer });
@@ -64,6 +80,6 @@ public class BossBehaviourTree
         BossSelector inspectionBehaviour = new BossSelector(new List<BossBTNode>() { inspectShelfState, inspectTrashState, inspectRegisterState });
         BossSequence inspection = new BossSequence(new List<BossBTNode>() { inspectionConditions, inspectionBehaviour });
 
-        rootNode = new BossSelector(new List<BossBTNode>() { complain, inspection });
+        rootNode = new BossSelector(new List<BossBTNode>() { warn, complain, inspection });
     }
 }

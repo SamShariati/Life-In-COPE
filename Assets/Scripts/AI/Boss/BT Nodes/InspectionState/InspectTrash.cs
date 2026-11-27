@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class InspectTrash : BossBTNode
 {
-    public enum Phase { Instantiate, WalkToTrash, Inspect, ResultAnimation, Exit }
-    public Phase phase = Phase.Instantiate;
+    public enum Phase { Initiate, WalkToTrash, Inspect, ResultAnimation, Exit }
+    public Phase phase = Phase.Initiate;
 
     private Vector3 destination;
     private float distanceToTarget;
@@ -15,7 +15,7 @@ public class InspectTrash : BossBTNode
         switch (phase)
         {
 
-            case Phase.Instantiate:
+            case Phase.Initiate:
 
                 destination = agent.BB.Inspection.chosenTrash.position;
                 agent.Functions.SetTimer(3f);
@@ -99,7 +99,7 @@ public class InspectTrash : BossBTNode
                 agent.BB.Inspection.trashToInspectChosen = false;
                 agent.BB.Inspection.stateActivated = false;
                 agent.BB.Complain.stateAllowed = true;
-                phase = Phase.Instantiate;
+                phase = Phase.Initiate;
 
                 return NodeState.SUCCESS;
 

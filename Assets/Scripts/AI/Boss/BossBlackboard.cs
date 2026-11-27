@@ -7,6 +7,8 @@ public class BossBlackboard
     public InspectionData Inspection = new InspectionData();
     public StoreNavigationData StoreNav = new StoreNavigationData();
     public ComplainData Complain = new ComplainData();
+    public WarnData Warn = new WarnData();
+    public GetHitData GetHit = new GetHitData();
 
     public class InspectionData
     {
@@ -44,7 +46,8 @@ public class BossBlackboard
     {
         public bool stateAllowed = true;
         public bool stateActivated = false;
-        public string chosenComplainType;
+        public string chosenDialogue;
+        public bool complainDialogueChosen = false;
 
         public bool complainedAboutTrash = false;
         public bool complainedAboutShelves = false;
@@ -52,7 +55,27 @@ public class BossBlackboard
         public bool complainedAboutCustomerHits = false;
         public bool complainedAboutBossHits = false;
 
-        public bool isCurrAnnoyingPlayer = false;
     }
 
+    public class WarnData
+    {
+        public bool stateAllowed = true;
+        public bool stateActivated = false;
+        public string chosenDialogue;
+        public bool warnDialogueChosen = false;
+
+        public bool isCurrWarningPlayer = false;
+        public bool warnedAboutTrash = false;
+        public bool warnedAboutCustomerHits = false;
+        public bool warnedAboutBossHits = false;
+        public Transform headObject;
+
+    }
+
+    public class GetHitData
+    {
+        public bool stateAllowed = true;
+        public bool stateActivated = false;
+
+    }
 }

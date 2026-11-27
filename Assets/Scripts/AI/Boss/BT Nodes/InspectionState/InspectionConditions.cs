@@ -9,7 +9,9 @@ public class InspectionConditions : BossBTNode
         {
             agent.BB.Inspection.stateActivated = true;
             agent.BB.Complain.stateAllowed = false;
+            agent.navigation.speed = agent.walkSpeed;
             RollInspectionType(agent);
+
 
             return NodeState.SUCCESS;
         }

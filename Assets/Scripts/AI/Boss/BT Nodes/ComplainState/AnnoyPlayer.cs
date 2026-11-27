@@ -8,7 +8,6 @@ public class AnnoyPlayer : BossBTNode
     private enum Phase { Instansiate, FollowPlayer, IdleStare }
     private Phase phase = Phase.Instansiate;
 
-
     // Push away settings
     private const float minPlayerDistance = 1f; // AI gets pushed back until it is this far from the player
     private const float pushSpeed = 3f;           // Minimum push speed (units/sec); player's speed is used if higher
@@ -21,7 +20,7 @@ public class AnnoyPlayer : BossBTNode
         {
             case Phase.Instansiate:
 
-                string chosenText = BossDialogueData.Instance.GetComplainDialogue(agent.BB.Complain.chosenComplainType);
+                string chosenText = BossDialogueData.Instance.GetComplainDialogue(agent.BB.Complain.chosenDialogue);
                 agent.Speech.Speak(chosenText, agent.dialogueTimeFrame);
                 agent.Functions.SetTimer(agent.dialogueTimeFrame);
 
@@ -54,7 +53,6 @@ public class AnnoyPlayer : BossBTNode
 
                 if (agent.Functions.TickTimer(Time.deltaTime))
                 {
-                    agent.BB.Complain.isCurrAnnoyingPlayer = false;
                     agent.BB.Complain.stateActivated = false;
                     phase = Phase.Instansiate;
                     agent.Functions.ResetComplainStateCD();

@@ -3,8 +3,8 @@ using UnityEngine;
 public class InspectRegister : BossBTNode
 {
 
-    public enum Phase { Instantiate, GoToRegister, Inspect, ResultAnimation, Exit}
-    public Phase phase = Phase.Instantiate;
+    public enum Phase { Initiate, GoToRegister, Inspect, ResultAnimation, Exit}
+    public Phase phase = Phase.Initiate;
     Vector3 destination;
     float distanceToTarget;
 
@@ -16,7 +16,7 @@ public class InspectRegister : BossBTNode
         switch (phase)
         {
 
-            case Phase.Instantiate:
+            case Phase.Initiate:
 
 
                 agent.Functions.SetTimer(4f);
@@ -77,7 +77,7 @@ public class InspectRegister : BossBTNode
                 agent.BB.Inspection.stateActivated = false;
                 agent.BB.Inspection.isCurrInspectingRegister = false;
                 agent.BB.Complain.stateAllowed = true;
-                phase = Phase.Instantiate;
+                phase = Phase.Initiate;
 
                 return NodeState.SUCCESS;
         }

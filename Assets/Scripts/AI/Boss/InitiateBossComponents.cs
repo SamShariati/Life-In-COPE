@@ -19,7 +19,7 @@ public class InitiateBossComponents
         GetTrashParentObject();
         GetNavPositions();
         GetPlayerObject();
-        //GetSpeechVariables();
+        GetHeadObject();
     }
 
     private void GenerateAllShelfDictionaries()
@@ -63,6 +63,11 @@ public class InitiateBossComponents
         agent.BB.StoreNav.inspectTrashRotPos = GameObject.Find("inspectTrashRotPos").transform;
         agent.BB.StoreNav.inspectRegisterPos = GameObject.Find("inspectRegisterPos").transform;
         agent.BB.StoreNav.inspectRegisterRotPos = GameObject.Find("inspectRegisterRotPos").transform;
+    }
+
+    private void GetHeadObject()
+    {
+        agent.BB.Warn.headObject = agent.transform.Find("Root/Hips/Spine_01/Spine_02/Spine_03/Neck/Head");
     }
 
 }

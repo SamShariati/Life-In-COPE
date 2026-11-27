@@ -25,6 +25,9 @@ public enum AnimState
     Pleased = 13,
     Taunt = 14,
     Inspect = 15,
-    Dissappoint = 16
+    Dissappoint = 16,
+    Sprint = 17,
+    Frustrated = 18
+
 
 }

@@ -6,7 +6,7 @@ public class BossManager : MonoBehaviour
 
     public enum CurrentBehaviour
     {
-        Nothing, InspectShelf, InspectTrash, InspectRegister, GoToPlayer, AnnoyPlayer 
+        Nothing, InspectShelf, InspectTrash, InspectRegister, GoToPlayer, AnnoyPlayer, WarnPlayer 
     }
 
     public CurrentBehaviour currentBehavior = CurrentBehaviour.Nothing;
@@ -31,7 +31,7 @@ public class BossManager : MonoBehaviour
     public int trashOnFloorWarnLimit = 8;
     public int trashOnFloorRageLimit = 12;
     public int hitCustomersComplainLimit = 2;
-    public int hitCustomersWarnLimit = 10;
+    public int hitCustomersWarnLimit = 4;
     public int hitCustomersRageLimit = 14;
     public int hitBossComplainLimit = 1;
     public int hitBossWarnLimit = 2;

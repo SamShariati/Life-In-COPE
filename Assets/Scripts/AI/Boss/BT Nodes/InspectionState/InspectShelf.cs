@@ -3,8 +3,8 @@ using UnityEngine;
 public class InspectShelf : BossBTNode
 {
 
-    public enum Phase { Instantiate, WalkToShelf, Inspect, ResultAnimation, Exit }
-    public Phase phase = Phase.Instantiate;
+    public enum Phase { Initiate, WalkToShelf, Inspect, ResultAnimation, Exit }
+    public Phase phase = Phase.Initiate;
     private Vector3 destination;
     private Vector3 shelfPosition;
     private float distanceToTarget;
@@ -15,7 +15,7 @@ public class InspectShelf : BossBTNode
         agent.currentBehavior = BossManager.CurrentBehaviour.InspectShelf;
         switch (phase)
         {
-            case Phase.Instantiate:
+            case Phase.Initiate:
 
                 destination = agent.BB.Inspection.allShelfArrowPositions[agent.BB.Inspection.chosenShelf];
                 shelfPosition = agent.BB.Inspection.allShelfPositions[agent.BB.Inspection.chosenShelf];
@@ -90,7 +90,7 @@ public class InspectShelf : BossBTNode
                 agent.BB.Inspection.isCurrInspectingShelf = false;
                 agent.BB.Inspection.shelfToInspectChosen = false;
                 agent.BB.Complain.stateAllowed = true;
-                phase = Phase.Instantiate;
+                phase = Phase.Initiate;
 
                 return NodeState.SUCCESS;
 

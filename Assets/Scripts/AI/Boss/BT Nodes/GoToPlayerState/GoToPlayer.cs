@@ -33,7 +33,7 @@ public class GoToPlayer : BossBTNode
         }
         else if (agent.navigation.speed == agent.runSpeed)
         {
-            //animation
+            agent.animator.SetState(AnimState.Chase);
         }
         else if (agent.navigation.speed == agent.sprintSpeed)
         {

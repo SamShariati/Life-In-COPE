@@ -37,7 +37,24 @@ public class BossDialogueData : MonoBehaviour
         }
         return message;
 
-        
+    }
+
+    public string GetWarnDialogue(string type)
+    {
+        string message = "";
+        if (type == "trash")
+        {
+            message = "God Damnit, the store is an absolute dirty mess! Get rid of the trash on the floor, or I will start 'getting rid of' YOU instead, UNDERSTOOD?";
+        }
+        else if (type == "hitBoss")
+        {
+            message = "YOU ABSOLUTE IMBECILE! Hit me one more time with anything, and i'll swear to god I will be sending you home in a wheelchair. DO YOU UNDERSTAND?";
+        }
+        else if (type == "hitCustomers")
+        {
+            message = "In all my years I have never met anyone as unprofessional as you! STOP ASSAULTING OUR CUSTOMERS YOU IDIOT, OR YOU'RE DONE!";
+        }
+        return message;
     }
     
 }

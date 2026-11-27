@@ -58,14 +58,12 @@ public class ComplainConditions : BossBTNode
             return false;
 
         string chosen = typeList[Random.Range(0, typeList.Count)];
-        agent.BB.Complain.chosenComplainType = chosen;
-        MarkAsComplained(agent, chosen);
+        agent.BB.Complain.chosenDialogue = chosen;
         return true;
     }
 
     private List<string> GetAvailableComplainTypes(BossManager agent)
     {
-        var complain = agent.BB.Complain;
         var tracker = BossDataTracker.Instance;
         List<string> list = new List<string>();
 
@@ -81,18 +79,6 @@ public class ComplainConditions : BossBTNode
             list.Add("register");
 
         return list;
-    }
-
-    private void MarkAsComplained(BossManager agent, string type)
-    {
-        switch (type)
-        {
-            case "trash": agent.BB.Complain.complainedAboutTrash = true; break;
-            case "shelf": agent.BB.Complain.complainedAboutShelves = true; break;
-            case "hitBoss": agent.BB.Complain.complainedAboutBossHits = true; break;
-            case "hitCustomers": agent.BB.Complain.complainedAboutCustomerHits = true; break;
-            case "register": agent.BB.Complain.complainedAboutRegister = true; break;
-        }
     }
 
     private void ResetComplainFlags(BossManager agent)
