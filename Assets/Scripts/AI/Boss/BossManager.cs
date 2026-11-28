@@ -38,6 +38,7 @@ public class BossManager : MonoBehaviour
     public int hitBossRageLimit = 3;
     public float dialogueTimeFrame = 8;
     public float complainStateCD = 20;
+    [SerializeField] private bool Enable_Warning_State = true;
 
 
 
@@ -54,7 +55,7 @@ public class BossManager : MonoBehaviour
     {
         initiateComponents.GenerateAllComponents();
         AI.BT.ConstructBT();
-
+        BB.Warn.stateAllowed = Enable_Warning_State;
     }
 
     void Update()

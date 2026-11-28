@@ -213189,6 +213189,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4878167566786614354, guid: 13ea0ae6a1ce8b3449bf65741c1775e3, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8315071131500899844, guid: 13ea0ae6a1ce8b3449bf65741c1775e3, type: 3}
       propertyPath: m_Name
       value: FoodStall1
@@ -213255,13 +213259,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4717162334046946386, guid: 1c6044af4410afd4aa3fb456de65a349, type: 3}
+      propertyPath: m_WarningMessage
+      value: "\nBinding warning: Some generic clip(s) animate transforms that are
+        already bound by a Humanoid avatar. These transforms can only be changed
+        by Humanoid clips.\n\tTransform 'Eyebrows'\n\tTransform 'Eyes'\n\tTransform
+        'Eyebrows'\n\tTransform 'Eyes'\n\tTransform 'Eyebrows'\n\tTransform 'Eyes'\n\tFrom
+        animation clip 'A_POLY_EMOT_Happy_ThumbsUp_Masc'\n\tFrom animation clip 'A_POLY_EMOT_Angry_StranglingMotion_Masc'"
+      objectReference: {fileID: 0}
+    - target: {fileID: 7400002815125191755, guid: 1c6044af4410afd4aa3fb456de65a349, type: 3}
+      propertyPath: complainStateCD
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 7400002815125191755, guid: 1c6044af4410afd4aa3fb456de65a349, type: 3}
       propertyPath: dialogueTimeFrame
-      value: 4
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7400002815125191755, guid: 1c6044af4410afd4aa3fb456de65a349, type: 3}
+      propertyPath: Enable_Warning_State
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7400002815125191755, guid: 1c6044af4410afd4aa3fb456de65a349, type: 3}
       propertyPath: hitCustomersWarnLimit
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7400002815125191755, guid: 1c6044af4410afd4aa3fb456de65a349, type: 3}
       propertyPath: hitCustomersComplainLimit
