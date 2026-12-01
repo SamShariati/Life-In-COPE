@@ -26,19 +26,20 @@ public class BossManager : MonoBehaviour
     public float runSpeed = 5f;
     public float sprintSpeed = 10f;
     public int customersInLineComplainLimit = 2;
-    public int firstInLinePlingRageLimit = 100;
+    public int firstInLineRageLimit = 100;
     public int trashOnFloorComplainLimit = 1;
     public int trashOnFloorWarnLimit = 8;
     public int trashOnFloorRageLimit = 12;
-    public int hitCustomersComplainLimit = 2;
-    public int hitCustomersWarnLimit = 4;
-    public int hitCustomersRageLimit = 14;
+    public int hitCustomersComplainLimit = 1;
+    public int hitCustomersWarnLimit = 3;
+    public int hitCustomersRageLimit = 5;
     public int hitBossComplainLimit = 1;
     public int hitBossWarnLimit = 2;
     public int hitBossRageLimit = 3;
     public float dialogueTimeFrame = 8;
     public float complainStateCD = 20;
     [SerializeField] private bool Enable_Warning_State = true;
+    [SerializeField] private bool Enable_Rage_State = true;
 
 
 
@@ -56,6 +57,7 @@ public class BossManager : MonoBehaviour
         initiateComponents.GenerateAllComponents();
         AI.BT.ConstructBT();
         BB.Warn.stateAllowed = Enable_Warning_State;
+        BB.Rage.stateAllowed = Enable_Rage_State;
     }
 
     void Update()

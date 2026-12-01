@@ -27,6 +27,12 @@ public class BossBehaviourTree
     GoToPlayerConditions goToPlayerConditions = new GoToPlayerConditions();
     GoToPlayer goToPlayer = new GoToPlayer();
 
+    //----RAGE SCRIPTS------
+
+    RageConditions rageConditions = new RageConditions();
+    ScreamConditions screamConditions = new ScreamConditions();
+    Scream scream = new Scream();
+
     //----WARN SCRIPTS------
 
     WarnConditions warnConditions = new WarnConditions();
@@ -60,6 +66,12 @@ public class BossBehaviourTree
 
         BossSequence goToPlayerState = new BossSequence(new List<BossBTNode>() { goToPlayerConditions, goToPlayer } );
 
+        //---RAGE BRANCH------
+
+        BossSequence screamState = new BossSequence(new List<BossBTNode>() { screamConditions, scream });
+        BossSelector rageBehaviour = new BossSelector(new List<BossBTNode>() { goToPlayer, screamState });
+        BossSequence rage = new BossSequence(new List<BossBTNode>() { rageConditions, rageBehaviour });
+
         //---WARN BRANCH------
 
         BossSequence warnPlayerState = new BossSequence(new List<BossBTNode>() { warnPlayerConditions, warnPlayer });
@@ -80,6 +92,6 @@ public class BossBehaviourTree
         BossSelector inspectionBehaviour = new BossSelector(new List<BossBTNode>() { inspectShelfState, inspectTrashState, inspectRegisterState });
         BossSequence inspection = new BossSequence(new List<BossBTNode>() { inspectionConditions, inspectionBehaviour });
 
-        rootNode = new BossSelector(new List<BossBTNode>() { warn, complain, inspection });
+        rootNode = new BossSelector(new List<BossBTNode>() { rage, warn, complain, inspection });
     }
 }

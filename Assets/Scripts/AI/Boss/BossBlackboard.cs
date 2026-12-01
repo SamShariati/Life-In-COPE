@@ -9,6 +9,7 @@ public class BossBlackboard
     public ComplainData Complain = new ComplainData();
     public WarnData Warn = new WarnData();
     public GetHitData GetHit = new GetHitData();
+    public RageData Rage = new RageData();
 
     public class InspectionData
     {
@@ -59,6 +60,7 @@ public class BossBlackboard
 
     public class WarnData
     {
+
         public bool stateAllowed = true;
         public bool stateActivated = false;
         public string chosenDialogue;
@@ -77,5 +79,13 @@ public class BossBlackboard
         public bool stateAllowed = true;
         public bool stateActivated = false;
 
+    }
+
+    public class RageData
+    {
+        public bool stateAllowed = true;
+        public bool stateActivated = false;
+        public string chosenDialogue;
+        public bool rageDialogueChosen = false;
     }
 }

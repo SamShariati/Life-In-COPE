@@ -20,7 +20,14 @@ public class BossFunctions
         lastComplainStateCD = -agent.complainStateCD;
     }
 
+    public void RageStateResetFlags()
+    {
+        
+        
 
+        WarnStateResetFlags();
+
+    }
 
 
 

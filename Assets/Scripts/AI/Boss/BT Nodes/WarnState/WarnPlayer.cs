@@ -21,6 +21,7 @@ public class WarnPlayer : BossBTNode
 
             case Phase.Initiate:
 
+                agent.BB.Rage.stateAllowed = false;
                 agent.Functions.SetTimer(4f);
                 PlayerState.Instance.CaughtPlayer(agent.BB.Warn.headObject);
 
@@ -107,6 +108,7 @@ public class WarnPlayer : BossBTNode
                     agent.BB.Warn.isCurrWarningPlayer = false;
                     agent.BB.Warn.stateActivated = false;
                     agent.BB.Warn.warnDialogueChosen = false;
+                    agent.BB.Rage.stateAllowed = true;
 
                     phase = Phase.Initiate;
 

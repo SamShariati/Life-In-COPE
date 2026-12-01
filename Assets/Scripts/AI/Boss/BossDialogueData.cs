@@ -56,5 +56,27 @@ public class BossDialogueData : MonoBehaviour
         }
         return message;
     }
+
+    public string GetRageDialogue(string type)
+    {
+        string message = "";
+        if (type == "trash")
+        {
+            message = "LOOKS LIKE I HAVE TO TAKE CARE OF THE TRASH MYSELF, IN MY OFFICE NOW!!";
+        }
+        else if (type == "hitBoss")
+        {
+            message = "THAT'S IT, I WARNED YOU! OH YOU WILL FEEL MY BELT NOW BOY!!";
+        }
+        else if (type == "hitCustomers")
+        {
+            message = "YOU LIKE ASSAULTING OUR CUSTOMERS I SEE, OH I WILL SHOW YOU ASSAULT!!";
+        }
+        else if (type == "register")
+        {
+            message = "YOU DEAF MORON, DO YOU NOT HEAR THE REGISTER BELL?! GET IN MY OFFICE NOW!!";
+        }
+        return message;
+    }
     
 }
